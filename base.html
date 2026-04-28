@@ -1,0 +1,45 @@
+<!DOCTYPE html> 
+<html lang="ru"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1"> 
+    <title>{% block title %}Lubelax Server{% endblock %}</title> 
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"> 
+</head> 
+<body> 
+    <nav class="navbar"> 
+        <div class="nav-container"> 
+            <a href="{{ url_for('main_panel_routes.dashboard') }}" class="logo">Lubelax Server</a> 
+            <div class="nav-menu"> 
+                {% if session.user_id %} 
+                    <a href="{{ url_for('main_panel_routes.dashboard') }}">ѓ« ў­ п</a> 
+                    <a href="{{ url_for('main_panel_routes.profile') }}">Џа®дЁ«м</a> 
+                    {% if session.role  %} 
+                        <a href="{{ url_for('admin_routes.users_list') }}">Ђ¤¬Ё­Є </a> 
+                    {% endif %} 
+                    <a href="{{ url_for('auth_routes.logout') }}">‚л©вЁ</a> 
+                {% else %} 
+                    <a href="{{ url_for('auth_routes.login') }}">‚е®¤</a> 
+                    <a href="{{ url_for('auth_routes.register') }}">ђҐЈЁбва жЁп</a> 
+                {% endif %} 
+            </div> 
+        </div> 
+    </nav> 
+ 
+    <main class="container"> 
+        {% with messages = get_flashed_messages(with_categories=true) %} 
+            {% if messages %} 
+                {% for category, message in messages %} 
+                    <div class="alert alert-{{ category }}">{{ message }}</div> 
+                {% endfor %} 
+            {% endif %} 
+        {% endwith %} 
+ 
+        {% block content %}{% endblock %} 
+    </main> 
+ 
+    <footer> 
+        <p>Lubelax Server &copy; 2026</p> 
+    </footer> 
+</body> 
+</html> 
